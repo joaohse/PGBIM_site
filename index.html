@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PGBIM — A sua plataforma de gestão BIM | Virtual BIM Manager</title>
+  <meta name="description" content="PGBIM — A sua plataforma de gestão BIM. O seu Virtual BIM Manager com dados confiáveis, IA controlada, auditoria determinística e fluxo linear em 4 blocos alinhado à ISO 19650." />
+  <!-- Google Fonts: Montserrat & Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B1120',
+            navyDeep: '#0F1B2D',
+            navyBorder: '#1E293B',
+            surface: '#FFFFFF',
+            offWhite: '#F8FAFC',
+            borderLight: '#E5E7EB',
+            ink: '#0F172A',
+            muted: '#475569',
+            brandBlue: '#2563EB',
+            brandBlueHover: '#1D4ED8',
+            brandCorporate: '#006EAF',
+            blueTint: '#EFF6FF',
+            blueBorder: '#BFDBFE',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    input[type="range"] {
+      accent-color: #2563EB;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandBlue selection:text-white">
+
+  <!-- 1. HEADER FIXO -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-navyBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] gap-4">
+        <!-- Brand Logo -->
+        <a href="#topo" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-9 h-9 rounded-lg bg-navyDeep border border-brandBlue/60 flex items-center justify-center text-white font-display font-extrabold text-xs tracking-wider shadow-sm group-hover:border-blue-400 transition-colors">
+            PG
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-base tracking-tight text-white">PGBIM</div>
+            <div class="text-[11px] font-medium text-slate-400 hidden sm:block">Virtual BIM Manager</div>
+          </div>
+        </a>
+
+        <!-- Desktop Anchor Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-300">
+          <a href="#como-funciona" class="hover:text-white transition-colors">Como funciona</a>
+          <a href="#fluxo-4-blocos" class="hover:text-white transition-colors">Fluxo em 4 Blocos</a>
+          <a href="#ia-controlada" class="hover:text-white transition-colors">IA Controlada</a>
+          <a href="#planos" class="hover:text-white transition-colors">Planos</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-brandBlue hover:bg-brandBlueHover text-white font-display font-semibold text-xs sm:text-[13px] shadow-md shadow-brandBlue/25 transition-all">
+            <span>Acessar Plataforma</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Abrir menu"
+                  class="lg:hidden p-2 rounded-lg border border-navyBorder text-slate-300 hover:text-white hover:bg-navyDeep transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-navyBorder space-y-1">
+        <a href="#como-funciona" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navyDeep hover:text-white">Como funciona</a>
+        <a href="#fluxo-4-blocos" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navyDeep hover:text-white">Fluxo em 4 Blocos</a>
+        <a href="#ia-controlada" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navyDeep hover:text-white">IA Controlada</a>
+        <a href="#planos" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-navyDeep hover:text-white">Planos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (#0B1120) -->
+  <section id="topo" class="relative bg-obsidian hero-grid-bg text-white pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-navyBorder overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navyDeep border border-brandBlue/50 text-blue-300 font-display font-bold text-[11px] tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+            VIRTUAL BIM MANAGER · IA CONTROLADA
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-display font-bold text-sm sm:text-base text-blue-400 tracking-wide">
+              PGBIM — A sua plataforma de gestão BIM
+            </p>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[46px] leading-[1.12] tracking-tight text-white">
+              Pare de depender de IA genérica. Gerencie seu BIM com <span class="text-blue-400">dados confiáveis</span>.
+            </h1>
+          </div>
+
+          <p class="text-[15.5px] sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Atuando como o seu <strong class="text-white">Virtual BIM Manager</strong>, o <strong class="text-white">PGBIM</strong> substitui servidores de IA genéricos e públicos por <strong class="text-white">IA controlada</strong>, ancorada em documentação BIM curada, KPIs determinísticos de auditoria (ISO 19650) e isolamento seguro por empresa.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-brandBlue hover:bg-brandBlueHover text-white font-display font-bold text-sm shadow-lg shadow-brandBlue/30 transition-all">
+              <span>Acessar Plataforma</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#fluxo-4-blocos"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-navyDeep hover:bg-slate-800 border border-navyBorder text-slate-200 font-display font-semibold text-sm transition-all">
+              Ver Fluxo em 4 Blocos
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Dashboard Mockup Card -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl bg-navyDeep border border-navyBorder shadow-2xl overflow-hidden">
+            <!-- Mockup Topbar -->
+            <div class="px-4 py-3 bg-obsidian/90 border-b border-navyBorder flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="ml-2 text-xs font-display font-semibold text-slate-200 truncate">PGBIM • Painel de Auditoria</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blueTint text-brandCorporate font-display font-bold text-[10px] tracking-wide whitespace-nowrap shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-brandBlue"></span>
+                APROVADO • IAAC 0
+              </span>
+            </div>
+
+            <!-- Mockup Body -->
+            <div class="grid sm:grid-cols-12">
+              <!-- Sidebar 4 Blocos -->
+              <div class="sm:col-span-5 bg-obsidian/50 border-b sm:border-b-0 sm:border-r border-navyBorder p-4 space-y-3 text-xs">
+                <div>
+                  <div class="font-display text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Workspace</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Visão geral</div>
+                </div>
+                <div>
+                  <div class="font-display text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Implementação BIM</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Diagnóstico (PIB / POP)</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Padronização (.docx)</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Treinamentos</div>
+                </div>
+                <div>
+                  <div class="font-display text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Gestão BIM</div>
+                  <div class="px-2.5 py-1.5 rounded-md bg-brandBlue/20 border border-blue-500/40 text-white font-semibold">Planejamento (BEP)</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Gestão CDE</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Auditoria &amp; Governança</div>
+                </div>
+                <div>
+                  <div class="font-display text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Administração</div>
+                  <div class="px-2.5 py-1.5 rounded-md text-slate-300">Usuários e equipes</div>
+                </div>
+              </div>
+
+              <!-- KPI Scorecard -->
+              <div class="sm:col-span-7 p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-display text-xs font-bold text-white">Scorecard de Auditoria</div>
+                    <div class="text-[11px] text-slate-400">Verificação antes do download .docx</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-brandBlue/20 text-blue-300 font-display font-bold text-[10px]">ISO 19650</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-obsidian/80 border border-navyBorder p-3">
+                    <div class="font-display text-[10px] font-bold text-slate-400 uppercase">KPI-01 FLE</div>
+                    <div class="font-display text-xl font-extrabold text-blue-400 mt-1">100%</div>
+                    <div class="text-[10.5px] text-slate-400 mt-0.5">Evidência literal</div>
+                  </div>
+                  <div class="rounded-lg bg-obsidian/80 border border-navyBorder p-3">
+                    <div class="font-display text-[10px] font-bold text-slate-400 uppercase">KPI-02 TLN-Ver</div>
+                    <div class="font-display text-xl font-extrabold text-blue-400 mt-1">100%</div>
+                    <div class="text-[10.5px] text-slate-400 mt-0.5">Lastro normativo</div>
+                  </div>
+                  <div class="rounded-lg bg-obsidian/80 border border-navyBorder p-3">
+                    <div class="font-display text-[10px] font-bold text-slate-400 uppercase">KPI-05 IRB</div>
+                    <div class="font-display text-xl font-extrabold text-white mt-1">Auditado</div>
+                    <div class="text-[10.5px] text-slate-400 mt-0.5">Origem rastreável</div>
+                  </div>
+                  <div class="rounded-lg bg-obsidian/80 border border-brandBlue/60 p-3">
+                    <div class="font-display text-[10px] font-bold text-blue-300 uppercase">KPI-06 IAAC</div>
+                    <div class="font-display text-xl font-extrabold text-blue-400 mt-1">0</div>
+                    <div class="text-[10.5px] text-blue-300/80 mt-0.5">Zero alucinações</div>
+                  </div>
+                </div>
+
+                <div class="rounded-lg bg-obsidian/60 border border-navyBorder px-3.5 py-2.5 flex items-center justify-between text-[11px]">
+                  <span class="text-slate-300">Identidade visual preservada</span>
+                  <span class="font-display font-bold text-blue-400">Template .docx OK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRUST STRIP -->
+  <section class="bg-offWhite border-b border-borderLight py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="space-y-1">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-ink">4 Blocos</div>
+          <div class="text-xs sm:text-sm font-medium text-muted">Fluxo Linear de Gestão</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-brandBlue">100%</div>
+          <div class="text-xs sm:text-sm font-medium text-muted">Isolado por Empresa (RLS)</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-ink">Zero</div>
+          <div class="text-xs sm:text-sm font-medium text-muted">Tolerância a Alucinação</div>
+        </div>
+        <div class="space-y-1">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-brandCorporate">.docx</div>
+          <div class="text-xs sm:text-sm font-medium text-muted">Exportação Clonada</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROBLEMA VS SOLUÇÃO (IA Genérica vs IA Controlada) -->
+  <section id="como-funciona" class="py-16 sm:py-24 bg-surface border-b border-borderLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="inline-block font-display font-bold text-[11px] uppercase tracking-widest text-brandCorporate mb-2">Comparativo Técnico</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink tracking-tight">
+          IA Genérica (Servidor Público) vs. IA Controlada PGBIM
+        </h2>
+        <p class="text-muted text-sm sm:text-base mt-3 leading-relaxed">
+          No BIM, um erro em norma ou requisito vira retrabalho caro em obra. Veja por que a arquitetura controlada protege sua equipe e seus contratos.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <!-- IA Genérica -->
+        <div class="rounded-2xl bg-offWhite border border-borderLight p-7 sm:p-8 flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-200 text-ink font-display font-bold text-[10px] uppercase tracking-wider mb-2">Modelo Comum</span>
+              <h3 class="font-display font-bold text-xl text-ink">IA Genérica (Servidor Público)</h3>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-slate-200 text-muted flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+          </div>
+          <ul class="space-y-4 text-sm text-muted flex-1">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-slate-200 text-muted flex items-center justify-center text-xs font-bold shrink-0">×</span>
+              <span><strong class="text-ink">Normas inconsistentes:</strong> mistura requisitos públicos e privados ou inventa itens da ISO 19650.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-slate-200 text-muted flex items-center justify-center text-xs font-bold shrink-0">×</span>
+              <span><strong class="text-ink">Exposição de dados:</strong> risco de inserir processos e documentos de clientes em chats públicos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-slate-200 text-muted flex items-center justify-center text-xs font-bold shrink-0">×</span>
+              <span><strong class="text-ink">Sem auditoria:</strong> não há validação nem bloqueio antes de enviar o documento ao cliente.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- PGBIM IA Controlada -->
+        <div class="rounded-2xl bg-surface border-2 border-brandBlue p-7 sm:p-8 shadow-xl shadow-brandBlue/10 flex flex-col">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-blueTint text-brandBlue font-display font-bold text-[10px] uppercase tracking-wider mb-2">Recomendado</span>
+              <h3 class="font-display font-bold text-xl text-ink">IA Controlada PGBIM (Dados Confiáveis)</h3>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-blueTint text-brandBlue flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+          </div>
+          <ul class="space-y-4 text-sm text-ink flex-1">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blueTint text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>Base fechada e curada (Supabase RAG):</strong> geração ancorada em trechos técnicos validados e rastreáveis.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blueTint text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>Isolamento multi-tenant (RLS):</strong> dados, templates e projetos segregados por empresa.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blueTint text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>KPIs anti-alucinação (auditor_kpis.py):</strong> audita cada seção e bloqueia o download se houver falha.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-blueTint text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>Fontes rastreáveis:</strong> confira exatamente a origem de cada diretriz no anexo técnico.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. O FLUXO LINEAR EM 4 BLOCOS (Matching app.py) -->
+  <section id="fluxo-4-blocos" class="py-16 sm:py-24 bg-offWhite border-b border-borderLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block font-display font-bold text-[11px] uppercase tracking-widest text-brandCorporate mb-2">Arquitetura Linear · Virtual BIM Manager</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink tracking-tight">
+          O Fluxo Linear em 4 Blocos
+        </h2>
+        <p class="text-muted text-sm sm:text-base mt-3 leading-relaxed">
+          O seu <strong class="text-ink">Virtual BIM Manager</strong> separa a padronização da empresa da gestão operacional de cada empreendimento — exatamente como o seu time trabalha na prática.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Bloco 1: Workspace -->
+        <div class="rounded-2xl bg-surface border border-borderLight p-7 hover:border-blueBorder transition-colors shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-ink font-display font-bold text-[11px] uppercase tracking-wide">Bloco 1 — WORKSPACE</span>
+            <span class="text-xs font-medium text-muted">Visão Executiva</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink mb-2">Visão geral</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Métricas consolidadas, projetos ativos e acompanhamento da evolução de maturidade BIM nos domínios de <strong class="text-ink">Succar</strong> (Baseline vs. ciclos em andamento).
+          </p>
+        </div>
+
+        <!-- Bloco 2: Implementação BIM -->
+        <div class="rounded-2xl bg-surface border border-borderLight p-7 hover:border-blueBorder transition-colors shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-blueTint text-brandCorporate font-display font-bold text-[11px] uppercase tracking-wide">Bloco 2 — IMPLEMENTAÇÃO BIM</span>
+            <span class="text-xs font-semibold text-brandCorporate">Nível empresa</span>
+          </div>
+          <ul class="space-y-3 text-sm text-muted leading-relaxed">
+            <li><strong class="text-ink">Diagnóstico:</strong> geração de <strong class="text-ink">PIB</strong> e <strong class="text-ink">POP</strong> com fluxo completo <em>Questionário | Gerador IA | Matriz de Auditoria | Visualizador</em>.</li>
+            <li><strong class="text-ink">Padronização:</strong> clonagem de Template Word (<code class="bg-offWhite border border-borderLight px-1.5 py-0.5 rounded text-xs">.docx</code>) / Skill de Estilo e padrões BIM da empresa.</li>
+            <li><strong class="text-ink">Treinamentos:</strong> trilhas estruturadas de capacitação da equipe.</li>
+          </ul>
+        </div>
+
+        <!-- Bloco 3: Gestão BIM -->
+        <div class="rounded-2xl bg-surface border-2 border-brandBlue/25 p-7 md:col-span-2 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <span class="px-3 py-1 rounded-full bg-blueTint text-brandBlue font-display font-bold text-[11px] uppercase tracking-wide">Bloco 3 — GESTÃO BIM</span>
+            <span class="text-xs font-semibold text-brandBlue">Nível por projeto</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-offWhite border border-borderLight p-4">
+              <div class="font-display font-bold text-sm text-ink mb-1.5">Planejamento ISO 19650</div>
+              <p class="text-xs text-muted leading-relaxed">
+                <strong>BEP</strong>, <strong>OIR</strong>, <strong>PIR</strong>, <strong>AIR</strong>, <strong>EIR</strong>, <strong>TIDP/MIDP</strong> e <strong>Matriz &amp; LOIN</strong> com auditoria integrada.
+              </p>
+            </div>
+            <div class="rounded-xl bg-offWhite border border-borderLight p-4">
+              <div class="font-display font-bold text-sm text-ink mb-1.5">Gestão CDE</div>
+              <p class="text-xs text-muted leading-relaxed">
+                Governança dos 4 estados oficiais de informação: WIP, Compartilhado, Publicado e Arquivado.
+              </p>
+            </div>
+            <div class="rounded-xl bg-offWhite border border-borderLight p-4">
+              <div class="font-display font-bold text-sm text-ink mb-1.5">Auditoria</div>
+              <p class="text-xs text-muted leading-relaxed">
+                Verificação determinística com scorecard de KPIs e lastro documental em cada entrega.
+              </p>
+            </div>
+            <div class="rounded-xl bg-offWhite border border-borderLight p-4">
+              <div class="font-display font-bold text-sm text-ink mb-1.5">Governança</div>
+              <p class="text-xs text-muted leading-relaxed">
+                Indicadores contínuos de conformidade, versões e evolução técnica de cada empreendimento.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloco 4: Administração -->
+        <div class="rounded-2xl bg-surface border border-borderLight p-7 md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-ink font-display font-bold text-[11px] uppercase tracking-wide mb-2">Bloco 4 — ADMINISTRAÇÃO</span>
+            <h3 class="font-display font-bold text-lg text-ink">Usuários e equipes • Configurações</h3>
+            <p class="text-sm text-muted mt-1">
+              Gestão de acessos, permissões por equipe e parâmetros de segurança multi-tenant da organização.
+            </p>
+          </div>
+          <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brandBlue hover:bg-brandBlueHover text-white font-display font-semibold text-xs whitespace-nowrap transition-colors shrink-0">
+            <span>Abrir no App</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. IA CONTROLADA & AUDITORIA DETERMINÍSTICA (#0F1B2D dark authority) -->
+  <section id="ia-controlada" class="py-16 sm:py-24 bg-navyDeep text-white border-b border-navyBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block font-display font-bold text-[11px] uppercase tracking-widest text-blue-400 mb-2">Segurança &amp; Auditoria Determinística</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+          4 KPIs que protegem seus documentos antes da exportação.
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+          Nenhum arquivo Word é liberado sem passar pelo portão de qualidade <code class="text-blue-300 font-mono text-xs bg-obsidian px-2 py-0.5 rounded border border-navyBorder">auditor_kpis.py</code>.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-xl bg-obsidian/80 border border-navyBorder p-6">
+          <div class="font-display text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-2">KPI-01 • FLE</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Fidelidade de Evidência</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Valida se todas as seções obrigatórias foram geradas com base literal nos trechos da base técnica curada.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-obsidian/80 border border-navyBorder p-6">
+          <div class="font-display text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-2">KPI-02 • TLN-Ver</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Lastro Normativo</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Confere se menções à ISO 19650 e demais referências normativas têm suporte real e compatível com o escopo.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-obsidian/80 border border-navyBorder p-6">
+          <div class="font-display text-[11px] font-bold uppercase tracking-wider text-blue-400 mb-2">KPI-05 • IRB</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Rastreabilidade</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Identifica com clareza a origem de cada trecho usado pela IA para facilitar a revisão técnica da coordenação.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-obsidian/80 border border-brandBlue/70 p-6">
+          <div class="font-display text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-2">KPI-06 • IAAC</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Bloqueio Preventivo</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Bloqueia automaticamente o download do Word caso detecte qualquer alucinação ou afirmação sem lastro.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PLANOS & CALCULADORA INTERATIVA -->
+  <section id="planos" class="py-16 sm:py-24 bg-offWhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block font-display font-bold text-[11px] uppercase tracking-widest text-brandCorporate mb-2">Planos &amp; Estimativa</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink tracking-tight">
+          Escolha o formato ideal para o seu escritório
+        </h2>
+        <p class="text-muted text-sm sm:text-base mt-3">
+          Ajuste o tamanho da equipe e o volume de projetos ativos por mês para estimar o investimento ideal.
+        </p>
+      </div>
+
+      <!-- Calculadora Interativa -->
+      <div class="max-w-5xl mx-auto bg-surface border border-borderLight rounded-2xl p-6 sm:p-8 shadow-sm mb-10">
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <!-- Slider 1: Projetos -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="projectSlider" class="font-display font-bold text-sm text-ink">
+                  Projetos ativos / mês
+                </label>
+                <span id="projectCountBadge" class="px-3 py-1 rounded-full bg-blueTint text-brandBlue font-display font-extrabold text-sm">
+                  10 projetos
+                </span>
+              </div>
+              <input id="projectSlider" type="range" min="2" max="120" value="10" step="2" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-muted font-medium">
+                <span>2 proj</span>
+                <span>40 proj</span>
+                <span>80 proj</span>
+                <span>120 proj</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Equipe -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="teamSlider" class="font-display font-bold text-sm text-ink">
+                  Tamanho da equipe
+                </label>
+                <span id="teamCountBadge" class="px-3 py-1 rounded-full bg-blueTint text-brandCorporate font-display font-extrabold text-sm">
+                  5 pessoas
+                </span>
+              </div>
+              <input id="teamSlider" type="range" min="1" max="50" value="5" step="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-muted font-medium">
+                <span>1 pessoa</span>
+                <span>15 pessoas</span>
+                <span>30 pessoas</span>
+                <span>50 pessoas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bg-offWhite border border-borderLight rounded-xl p-5 space-y-2 text-center md:text-left">
+            <div class="text-[11px] font-display font-bold uppercase tracking-wider text-muted">Economia estimada de revisão</div>
+            <div id="hoursSavedText" class="font-display font-extrabold text-2xl text-brandBlue">~30 h/mês</div>
+            <div class="pt-2 border-t border-borderLight">
+              <div class="text-[11px] font-display font-bold uppercase tracking-wider text-muted">Investimento mensal estimado</div>
+              <div id="calcPriceText" class="font-display font-extrabold text-3xl text-ink mt-0.5">R$ 1.490/mês</div>
+              <div id="planRecommendationText" class="text-xs text-brandCorporate font-medium mt-1">Recomendado: Sprint + PGBIM SaaS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards dos 2 Planos -->
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <!-- Sprint Enxuta -->
+        <div class="rounded-2xl bg-surface border border-borderLight p-7 sm:p-8 flex flex-col transition-all">
+          <div class="text-xs font-display font-bold uppercase tracking-wider text-muted mb-1">Opção 1 • Implantação Rápida</div>
+          <h3 class="font-display font-extrabold text-2xl text-ink mb-2">Sprint Enxuta</h3>
+          <p class="text-sm text-muted leading-relaxed mb-5">
+            Para estruturar a base da empresa, validar o projeto piloto e sair com documentos auditados e identidade visual aplicada.
+          </p>
+          <div class="mb-6 pb-5 border-b border-borderLight">
+            <div class="text-xs text-muted font-medium">Investimento estimado</div>
+            <div class="font-display font-extrabold text-3xl text-ink mt-1">Sob consulta</div>
+          </div>
+          <ul class="space-y-3 text-sm text-ink mb-8 flex-1">
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Diagnóstico com <strong>PIB</strong> e <strong>POP</strong> auditados.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Clonagem da <strong>Skill de Estilo (.docx)</strong> da empresa.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Entrega do <strong>BEP piloto</strong> pronto para uso.</span></li>
+          </ul>
+          <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface hover:bg-blueTint border border-brandBlue/40 text-brandCorporate font-display font-semibold text-sm transition-colors">
+            <span>Acessar Plataforma</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Sprint + PGBIM SaaS -->
+        <div class="rounded-2xl bg-surface border-2 border-brandBlue p-7 sm:p-8 shadow-xl shadow-brandBlue/10 flex flex-col transition-all">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-brandBlue">Opção 2 • Escala Contínua</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blueTint text-brandBlue font-display font-bold text-[10px] uppercase">Mais escolhido</span>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-ink mb-2">Sprint + PGBIM SaaS</h3>
+          <p class="text-sm text-muted leading-relaxed mb-5">
+            Acesso contínuo à <strong>IA controlada</strong>, auditoria determinística e suíte ISO 19650 para escalar múltiplos projetos com segurança.
+          </p>
+          <div class="mb-6 pb-5 border-b border-borderLight">
+            <div class="text-xs text-muted font-medium">Estimativa mensal SaaS + Implantação</div>
+            <div id="priceSaas" class="font-display font-extrabold text-3xl text-brandBlue mt-1">R$ 1.490/mês</div>
+          </div>
+          <ul class="space-y-3 text-sm text-ink mb-8 flex-1">
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Tudo incluído na <strong>Sprint Enxuta</strong>.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Acesso completo ao <strong>Fluxo Linear em 4 Blocos</strong>.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Suíte <strong>ISO 19650</strong> (BEP, OIR, PIR, AIR, EIR, TIDP/MIDP, LOIN).</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-brandBlue font-bold">✓</span><span>Isolamento <strong>RLS</strong>, atualizações contínuas e <strong>dados confiáveis</strong>.</span></li>
+          </ul>
+          <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-brandBlue hover:bg-brandBlueHover text-white font-display font-bold text-sm shadow-md shadow-brandBlue/25 transition-all">
+            <span>Acessar Plataforma</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA FINAL (#0B1120) -->
+  <section class="bg-obsidian text-white py-16 sm:py-20 border-t border-navyBorder">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+        Pronto para gerenciar seu BIM com dados confiáveis?
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-2xl mx-auto leading-relaxed">
+        Acesse o ambiente do PGBIM agora e experimente na prática o fluxo linear em 4 blocos com IA controlada e auditoria determinística.
+      </p>
+      <div class="mt-8">
+        <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-brandBlue hover:bg-brandBlueHover text-white font-display font-bold text-sm shadow-lg shadow-brandBlue/30 transition-all">
+          <span>Acessar Plataforma</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER (#0B1120) -->
+  <footer class="bg-obsidian border-t border-navyBorder py-10 text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded bg-navyDeep border border-brandBlue/50 text-white font-display font-extrabold text-[10px] flex items-center justify-center">PG</span>
+            <span class="font-display font-extrabold text-sm text-white">PGBIM — A sua plataforma de gestão BIM</span>
+          </div>
+          <p class="text-xs text-slate-300 font-medium">
+            Virtual BIM Manager • João Esteves Architect BIM Manager • CAU/SP A166722-0
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 text-xs font-medium">
+          <a href="#como-funciona" class="hover:text-white transition-colors">Como funciona</a>
+          <a href="#fluxo-4-blocos" class="hover:text-white transition-colors">Fluxo em 4 Blocos</a>
+          <a href="#ia-controlada" class="hover:text-white transition-colors">IA Controlada</a>
+          <a href="#planos" class="hover:text-white transition-colors">Planos</a>
+          <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-blue-400 font-bold hover:underline">
+            Acessar Plataforma →
+          </a>
+        </div>
+      </div>
+      <div class="mt-6 pt-5 border-t border-navyBorder flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>© 2026 PGBIM. Todos os direitos reservados.</span>
+        <span>Cloudflare Pages • Streamlit Cloud • Supabase RLS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Menu Mobile + Calculadora Interativa -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Pricing & ROI Calculator
+    const projectSlider = document.getElementById('projectSlider');
+    const teamSlider = document.getElementById('teamSlider');
+    const countBadge = document.getElementById('projectCountBadge');
+    const teamBadge = document.getElementById('teamCountBadge');
+    const hoursSavedText = document.getElementById('hoursSavedText');
+    const planRecText = document.getElementById('planRecommendationText');
+    const calcPriceText = document.getElementById('calcPriceText');
+    const priceSaas = document.getElementById('priceSaas');
+
+    function updateCalculator() {
+      const n = parseInt(projectSlider.value, 10);
+      const t = parseInt(teamSlider.value, 10);
+
+      countBadge.textContent = `${n} projetos`;
+      teamBadge.textContent = t === 1 ? '1 pessoa' : `${t} pessoas`;
+
+      const hours = Math.round(n * 3 + t * 1.5);
+      hoursSavedText.textContent = `~${hours} h/mês`;
+
+      let base = 990;
+      if (n <= 4) {
+        base = 990;
+      } else if (n <= 20) {
+        base = 1490;
+      } else if (n <= 60) {
+        base = 2490;
+      } else {
+        base = 3990;
+      }
+
+      const teamExtra = Math.max(0, t - 5) * 60;
+      const monthly = base + teamExtra;
+
+      let rec = 'Recomendado: Sprint + PGBIM SaaS';
+      if (n <= 4 && t <= 3) {
+        rec = 'Recomendado: Sprint Enxuta (ou SaaS inicial)';
+      } else if (n > 60 || t > 25) {
+        rec = 'Recomendado: PGBIM SaaS Alta Escala';
+      } else if (n > 20 || t > 10) {
+        rec = 'Recomendado: PGBIM SaaS Equipe';
+      }
+
+      const formatted = `R$ ${monthly.toLocaleString('pt-BR')}/mês`;
+      calcPriceText.textContent = formatted;
+      priceSaas.textContent = formatted;
+      planRecText.textContent = rec;
+    }
+
+    projectSlider.addEventListener('input', updateCalculator);
+    teamSlider.addEventListener('input', updateCalculator);
+    updateCalculator();
+  </script>
+</body>
+</html>
