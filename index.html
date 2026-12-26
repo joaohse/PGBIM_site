@@ -30,8 +30,8 @@
       </nav>
       <div class="flex items-center gap-3">
         <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener"
-           class="text-sm font-semibold text-slate-200 hover:text-white transition hidden sm:inline">
-          Acessar Plataforma →
+           class="text-sm font-semibold text-slate-200 hover:text-white transition">
+          <span class="sm:hidden">Entrar</span><span class="hidden sm:inline">Acessar Plataforma →</span>
         </a>
         <a href="#planos"
            class="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold transition">
@@ -39,6 +39,12 @@
         </a>
       </div>
     </div>
+    <nav class="md:hidden flex justify-between px-6 pb-3 text-xs font-medium text-slate-300">
+      <a href="#comparativo">Comparativo</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#auditoria">Auditoria</a>
+      <a href="#planos">Planos</a>
+    </nav>
   </header>
 
   <!-- Hero -->
@@ -273,7 +279,7 @@
           </div>
           <div>
             <p class="text-lg font-bold text-[#0F1B2D] mb-4">Sob consulta</p>
-            <a href="https://wa.me/55SEUNUMERO?text=Ol%C3%A1%2C%20quero%20uma%20proposta%20para%20a%20Sprint%20Enxuta%20do%20PGBIM."
+            <a href="https://wa.me/5511976575774?text=Ol%C3%A1%2C%20quero%20uma%20proposta%20para%20a%20Sprint%20Enxuta%20do%20PGBIM."
                target="_blank" rel="noopener"
                class="inline-flex w-full justify-center items-center px-6 py-3.5 rounded-lg border-2 border-[#0F1B2D] text-[#0F1B2D] font-bold hover:bg-[#0F1B2D] hover:text-white transition">
               Pedir proposta
@@ -305,6 +311,10 @@
 
             <!-- Botão de Assinatura PayPal -->
             <div id="paypal-button-container-P-18C74540020211732NMXZOOA" class="rounded-lg overflow-hidden"></div>
+            <p id="paypal-erro" class="hidden text-sm text-center mt-3">
+              Não foi possível carregar o pagamento.
+              <a href="https://wa.me/5511976575774?text=Ol%C3%A1%2C%20quero%20assinar%20o%20PGBIM." target="_blank" rel="noopener" class="underline font-bold">Assine pelo WhatsApp</a>.
+            </p>
             <p class="text-slate-400 text-[11px] mt-3 text-center">
               Pagamento on-line via PayPal. Acesso liberado em até 1 dia útil após a confirmação.
             </p>
@@ -328,7 +338,7 @@
            class="inline-flex justify-center items-center px-8 py-3.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm transition">
           Assinar agora
         </a>
-        <a href="https://wa.me/55SEUNUMERO?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20PGBIM."
+        <a href="https://wa.me/5511976575774?text=Ol%C3%A1%2C%20quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20PGBIM."
            target="_blank" rel="noopener"
            class="inline-flex justify-center items-center px-8 py-3.5 rounded-lg border-2 border-[#0F1B2D] text-[#0F1B2D] hover:bg-[#0F1B2D] hover:text-white font-bold text-sm transition">
           Quero uma demonstração
@@ -342,38 +352,41 @@
     <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
       <div>
         <p class="text-white font-semibold">PGBIM — Sua plataforma de gestão BIM</p>
-        <p class="mt-1">João Esteves Architect BIM Manager · CNPJ 50.820.199/0001-72 · CAU A166722-0</p>
+        <p class="mt-1">João Esteves · Arquiteto e BIM Manager · CNPJ 50.820.199/0001-72 · CAU/SP A166722-0</p>
       </div>
       <div class="flex items-center gap-5">
         <a href="https://jepgbim.streamlit.app/" target="_blank" rel="noopener" class="hover:text-white transition">Plataforma</a>
         <a href="#planos" class="hover:text-white transition">Planos</a>
-        <a href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener" class="hover:text-white transition">Contato</a>
+        <a href="https://wa.me/5511976575774" target="_blank" rel="noopener" class="hover:text-white transition">Contato</a>
       </div>
     </div>
   </footer>
 
   <!-- SDK do PayPal -->
-  <script src="https://www.paypal.com/sdk/js?client-id=BAAgFWFlL-Vr3GdEdI3j4g6ggEMeHabDdIs7cr8EibgPePgbqn_Qii-xq0xBVCEI0f_bmXzqyIq8qW8DlI&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAgFWFlL-Vr3GdEdI3j4g6ggEMeHabDdIs7cr8EibgPePgbqn_Qii-xq0xBVCEI0f_bmXzqyIq8qW8DlI&vault=true&intent=subscription&currency=BRL&locale=pt_BR" data-sdk-integration-source="button-factory"></script>
   <script>
-    paypal.Buttons({
-      style: {
-        shape: 'rect',
-        color: 'blue',
-        layout: 'vertical',
-        label: 'subscribe'
-      },
-      createSubscription: function(data, actions) {
-        return actions.subscription.create({
-          plan_id: 'P-18C74540020211732NMXZOOA'
-        });
-      },
-      onApprove: function(data, actions) {
-        alert(
-          'Assinatura confirmada! ID: ' + data.subscriptionID +
-          '\n\nObrigado por assinar o PGBIM. Em breve entraremos em contato para liberar seu acesso.'
-        );
-      }
-    }).render('#paypal-button-container-P-18C74540020211732NMXZOOA');
+    function mostrarErroPagamento() {
+      document.getElementById('paypal-erro').classList.remove('hidden');
+    }
+    if (window.paypal) {
+      paypal.Buttons({
+        style: { shape: 'rect', color: 'blue', layout: 'vertical', label: 'subscribe' },
+        createSubscription: function (data, actions) {
+          return actions.subscription.create({ plan_id: 'P-18C74540020211732NMXZOOA' });
+        },
+        onApprove: function (data) {
+          var msg = 'Olá, assinei o PGBIM. ID da assinatura: ' + data.subscriptionID;
+          var box = document.getElementById('paypal-button-container-P-18C74540020211732NMXZOOA');
+          box.innerHTML =
+            '<p class="text-center text-sm">Assinatura confirmada! ID: <strong>' + data.subscriptionID + '</strong></p>' +
+            '<a class="block text-center underline font-bold mt-3" target="_blank" rel="noopener" href="https://wa.me/5511976575774?text=' +
+            encodeURIComponent(msg) + '">Enviar o ID pelo WhatsApp para liberar o acesso</a>';
+        },
+        onError: mostrarErroPagamento
+      }).render('#paypal-button-container-P-18C74540020211732NMXZOOA').catch(mostrarErroPagamento);
+    } else {
+      mostrarErroPagamento();
+    }
   </script>
 </body>
 </html>
